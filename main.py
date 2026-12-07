@@ -69,8 +69,6 @@ def main():
         sf_low_res_residues = [100, 424, 748, 1072]
         sf_low_res_diagonal_pairs = [(100, 748), (424, 1072)]
 
-        start_frame = 0
-        end_frame = 6799
 
         data_dir =    Path(f"/home/exx/Solomon/GIRK2_Wat/cluster_submissions/4fs_{args.case}/output")
         top_file =    data_dir / f"RUN{run_number}" / "com_4fs.prmtop"
