@@ -10,6 +10,9 @@ def main():
     parser = argparse.ArgumentParser(description="Run dual-channel ion permeation analysis.")
     parser.add_argument("--channel_type", default="G2_WAT")
     parser.add_argument("--run_number", default=1)
+    parser.add_argument("--case", default="noCLRnoWAT",
+                        choices=["noCLRnoWAT", "noCLRyesWAT", "yesCLRnoWAT", "yesCLRyesWAT"],
+                        help="simulation set: data in .../cluster_submissions/4fs_<case>/output/RUN<run_number>")
     parser.add_argument("--force_pkl_generation", action="store_true",
                         help="ignore analyzer_state.pkl and redo the trajectory pass (ion region tracking, "
                              "permeation events, gate diameters); the new state overwrites the pkl. Also "
@@ -24,7 +27,7 @@ def main():
 
 
     channel_type = args.channel_type
-    print(f"Running analysis for channel type: {channel_type}")
+    print(f"Running analysis for channel type: {channel_type}, case {args.case}, RUN{run_number}")
     if args.channel_type == "G2_WAT":
         # SF tube 100-106, 424-430, 748-754, 1072-1078 (T154 to R160)
         upper1 = [105, 429, 753, 1077]  # Y after GYG
@@ -69,7 +72,7 @@ def main():
         start_frame = 0
         end_frame = 6799
 
-        data_dir =    Path("/media/ziyue/0ee8ca64-ce91-46ac-a5e9-713084eedfed/Solomon/GIRK2_Wat/4fs (noCLRnoWAT)/output")
+        data_dir =    Path(f"/home/exx/Solomon/GIRK2_Wat/cluster_submissions/4fs_{args.case}/output")
         top_file =    data_dir / f"RUN{run_number}" / "com_4fs.prmtop"
         traj_file =   data_dir / f"RUN{run_number}" / "protein.nc"
         results_dir = data_dir / "girk_analyser_results" / f"RUN{run_number}"
