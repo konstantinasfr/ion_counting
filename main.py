@@ -173,6 +173,17 @@ def main():
         # SAVE STATE for future runs
         save_analyzer_state(analyzer, results_dir)
 
+    # REVERSE PERMEATION: ions that enter from the G-loop side and leave through the SF
+    # (the counter above only counts SF -> G-loop). Same channels, regions mirrored.
+    # -> reverse_permeation/ (reverse_permeation_table.json/.csv, tracking, stages)
+    from analysis.reverse_permeation import run_reverse_permeation_analysis
+    reverse_events = run_reverse_permeation_analysis(
+        u, ch1, ch2, ch3, ch4, start_frame, end_frame, results_dir,
+        force_rerun=args.force_pkl_generation,
+    )
+    print(f"\nPermeations SF -> G-loop: {len(analyzer.permeation_events)}   "
+          f"G-loop -> SF (reverse): {len(reverse_events)}")
+
     from analysis.untracked_cavity_ions import run_untracked_cavity_ions
 
     run_untracked_cavity_ions(
